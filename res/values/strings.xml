@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Year Left</string>
+    <string name="description">Days, hours and minutes left this year</string>
+</resources>
