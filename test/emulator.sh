@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs dist/YearLeft.apk on a booted emulator, tries each feature and keeps screenshots.
+# Run from the repo root with one emulator booted: installs dist/YearLeft.apk, tries each feature, saves screenshots to docs/screens.
 set -u
 OUT=docs/screens
 LOG=$OUT/result.txt
