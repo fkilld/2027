@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  android16:
+  android17:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -17,19 +17,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Start an Android 16 emulator
+      - name: Start an Android 17 emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          IMAGE="system-images;android-36;google_apis;x86_64"
           TOOLS="$ANDROID_HOME/cmdline-tools/latest/bin"
+          IMAGE=$("$TOOLS/sdkmanager" --list < /dev/null 2>/dev/null \
+            | grep -o 'system-images;android-37[0-9.]*;google_apis[a-z0-9_]*;x86_64' \
+            | grep -v playstore | sort -uV | head -1)
+          echo "Image: $IMAGE"
+          [ -n "$IMAGE" ]
           "$TOOLS/sdkmanager" emulator platform-tools "$IMAGE" < /dev/null
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$TOOLS/avdmanager" create avd -n test -k "$IMAGE" -d pixel_7
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim \
-            -gpu swiftshader_indirect -no-snapshot > /tmp/emulator.log 2>&1 &
+            -gpu swiftshader_indirect -no-snapshot -timezone Asia/Kolkata > /tmp/emulator.log 2>&1 &
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           timeout 300 adb wait-for-device || { cat /tmp/emulator.log; exit 1; }
           timeout 600 sh -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 5; done'

@@ -34,6 +34,8 @@ PY
 }
 
 adb logcat -c
+# The image ships with no lock screen; turn the swipe one on so it can be checked.
+adb shell locksettings set-disabled false
 adb install -r dist/YearLeft.apk || { fail "install"; exit 1; }
 say "Android $(adb shell getprop ro.build.version.release | tr -d '\r'): installed"
 
@@ -49,12 +51,14 @@ home
 if adb shell dumpsys wallpaper | grep -q "app.yearleft"; then say "live wallpaper: set"; else fail "live wallpaper not set"; fi
 shot 3-home
 shot 4-home-a-minute-later 65
+relock; shot 5-lock-before 5
+unlock
 
 app
 tap "lock screen picture" || fail "no picture switch"
 sleep 5
 home
-relock; shot 5-lock-picture 5
+relock; shot 6-lock-picture 5
 unlock
 
 adb shell pm grant app.yearleft android.permission.POST_NOTIFICATIONS
@@ -62,9 +66,16 @@ app
 tap "lock screen notification" || fail "no notification switch"
 sleep 3
 home
-adb shell cmd statusbar expand-notifications; shot 6-notification
+adb shell cmd statusbar expand-notifications; shot 7-notification
 adb shell cmd statusbar collapse; sleep 2
-relock; shot 7-lock-picture-and-notification 5
+relock; shot 8-lock-picture-and-notification 5
+unlock
+
+app
+tap "lock screen picture" || fail "no picture switch"
+sleep 5
+home
+relock; shot 9-lock-after-picture-off 5
 unlock
 
 adb logcat -d -s AndroidRuntime:E YearLeft:V > "$OUT/logcat.txt"

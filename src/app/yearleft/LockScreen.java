@@ -137,7 +137,7 @@ final class LockScreen {
         manager.notify(NOTICE_ID, new Notification.Builder(context, "countdown")
                 .setSmallIcon(R.drawable.ic_notice)
                 .setContentTitle(left.days + (left.days == 1 ? " day" : " days") + " left in " + left.year)
-                .setContentText("Hours, minutes and seconds left are counting down")
+                .setContentText("The timer above is the time left")
                 .setWhen(left.endMillis)
                 .setShowWhen(true)
                 .setUsesChronometer(true)

@@ -49,7 +49,7 @@ final class Painter {
         float filled = Math.max(barHeight, (barRight - barLeft) * left.gone);
         canvas.drawRoundRect(barLeft, barTop, barLeft + filled, barTop + barHeight, barHeight, barHeight, paint);
 
-        text(canvas, String.format(Locale.US, "%.1f%% of %d gone", left.gone * 100, left.year),
+        text(canvas, String.format(Locale.US, "%.1f%% of %d gone", Math.floor(left.gone * 1000) / 10, left.year),
                 x, middle + 0.33f * unit, 0.038f * unit, light, GREY);
 
         text(canvas, String.format(Locale.US, "%,d hours  ·  %,d minutes", left.totalHours, left.totalMinutes),
