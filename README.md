@@ -1,6 +1,6 @@
 # Year Left
 
-A very small Android wallpaper that shows the current year and the days, hours and minutes left in it. Made for a Redmi Turbo 5 on HyperOS 4 (Android 17). Plain Java, no libraries, about 21 KB.
+A very small Android wallpaper that shows the current year and the days, hours and minutes left in it, with the minutes left today at the top left. Made for a Redmi Turbo 5 on HyperOS 4 (Android 17). Plain Java, no libraries, about 21 KB.
 
 <img src="docs/lock-screen.png" width="270" alt="Lock screen with the countdown, on an emulator">
 

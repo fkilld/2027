@@ -97,7 +97,8 @@ final class LockScreen {
         int height = Math.max(size.x, size.y);
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         try {
-            new Painter().draw(new Canvas(bitmap), width, height, left);
+            new Painter().draw(new Canvas(bitmap), width, height,
+                    Painter.statusBarHeight(context.getResources()), left);
             WallpaperManager.getInstance(context).setBitmap(bitmap, null, false, WallpaperManager.FLAG_LOCK);
             drawnMinutes = left.totalMinutes;
         } catch (Exception e) {

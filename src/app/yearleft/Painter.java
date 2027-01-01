@@ -1,5 +1,6 @@
 package app.yearleft;
 
+import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -18,9 +19,25 @@ final class Painter {
     private final Typeface light = Typeface.create("sans-serif-light", Typeface.NORMAL);
     private final Typeface medium = Typeface.create("sans-serif-medium", Typeface.NORMAL);
 
-    /** For a full screen: the block sits below the lock screen clock in portrait and still fits in landscape. */
-    void draw(Canvas canvas, int width, int height, Countdown left) {
-        draw(canvas, width / 2f, height * 0.60f, Math.min(width, height * 0.48f), left);
+    static int statusBarHeight(Resources resources) {
+        int id = resources.getIdentifier("status_bar_height", "dimen", "android");
+        return id > 0 ? resources.getDimensionPixelSize(id) : 0;
+    }
+
+    /**
+     * For a full screen: the block sits below the lock screen clock in portrait and still fits in
+     * landscape, and today's minutes go at the top left, just under the status bar.
+     */
+    void draw(Canvas canvas, int width, int height, int statusBar, Countdown left) {
+        float unit = Math.min(width, height * 0.48f);
+        draw(canvas, width / 2f, height * 0.60f, unit, left);
+        drawToday(canvas, width * 0.055f, statusBar + 0.065f * unit, unit, left);
+    }
+
+    void drawToday(Canvas canvas, float x, float baseline, float unit, Countdown left) {
+        paint.setTextAlign(Paint.Align.LEFT);
+        text(canvas, String.format(Locale.US, "%,d min left today", left.todayMinutes),
+                x, baseline, 0.045f * unit, light, Color.WHITE);
     }
 
     /** Draws the block centred on (x, middle). It is about 0.9 units tall and 0.8 units wide. */

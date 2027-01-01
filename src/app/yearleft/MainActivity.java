@@ -162,8 +162,10 @@ public class MainActivity extends Activity {
 
         @Override
         protected void onDraw(Canvas canvas) {
-            float unit = Math.min(getWidth(), getHeight() / 0.95f);
-            painter.draw(canvas, getWidth() / 2f, getHeight() / 2f, unit, Countdown.now());
+            float unit = Math.min(getWidth(), getHeight() / 1.05f);
+            Countdown left = Countdown.now();
+            painter.draw(canvas, getWidth() / 2f, getHeight() * 0.53f, unit, left);
+            painter.drawToday(canvas, 0, unit * 0.05f, unit, left);
             postInvalidateDelayed(60000 - System.currentTimeMillis() % 60000 + 50);
         }
     }

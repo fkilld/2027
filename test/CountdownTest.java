@@ -17,6 +17,9 @@ public class CountdownTest {
         check(at(2028, 0, 1, 0, 0, 0), 2028, 366, 0, 0);
         Countdown start = at(2027, 0, 1, 0, 0, 0);
         expect(start.totalHours == 8760 && start.totalMinutes == 525600 && start.gone == 0f, "totals");
+        expect(start.todayMinutes == 1440, "a whole day at midnight");
+        expect(at(2027, 0, 1, 15, 18, 0).todayMinutes == 522, "minutes left today");
+        expect(at(2027, 11, 31, 23, 59, 59).todayMinutes == 1, "last minute of the day");
         System.out.println("All countdown tests passed");
     }
 

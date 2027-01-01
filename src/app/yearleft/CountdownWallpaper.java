@@ -110,7 +110,8 @@ public class CountdownWallpaper extends WallpaperService {
             try {
                 canvas = holder.lockCanvas();
                 if (canvas != null) {
-                    painter.draw(canvas, canvas.getWidth(), canvas.getHeight(), Countdown.now());
+                    painter.draw(canvas, canvas.getWidth(), canvas.getHeight(),
+                            Painter.statusBarHeight(getResources()), Countdown.now());
                 }
             } finally {
                 if (canvas != null) {
