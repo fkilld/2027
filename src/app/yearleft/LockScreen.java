@@ -97,7 +97,10 @@ final class LockScreen {
         int height = Math.max(size.x, size.y);
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         try {
-            new Painter().draw(new Canvas(bitmap), width, height,
+            Canvas canvas = new Canvas(bitmap);
+            // Android shows a still lock screen picture about 10% enlarged, so draw it that much smaller.
+            canvas.scale(1 / 1.1f, 1 / 1.1f, width / 2f, height / 2f);
+            new Painter().draw(canvas, width, height,
                     Painter.statusBarHeight(context.getResources()), left);
             WallpaperManager.getInstance(context).setBitmap(bitmap, null, false, WallpaperManager.FLAG_LOCK);
             drawnMinutes = left.totalMinutes;
